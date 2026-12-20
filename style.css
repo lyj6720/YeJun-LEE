@@ -256,3 +256,26 @@ body:has(dialog[open]){overflow:hidden}
  .wrap{width:100%;padding-block:0}.row,.feature,.study,.theme,.degree,figure{break-inside:avoid}
  .feature[hidden]{display:grid!important}.hero{display:block}.lower{gap:24px}.feature{margin:25px 0}
 }
+/* Let small screens compare all four treatments without sideways scrolling. */
+@media screen and (max-width:800px){
+ .scroll-table table,.scroll-table tbody,.scroll-table tr,.scroll-table caption{display:block;min-width:0;width:100%}
+ .scroll-table table{font-size:14px;line-height:1.5}
+ .scroll-table caption{padding:8px 0;font-size:16px}
+ .scroll-table thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ .scroll-table th[scope=row]{display:block;border:0;margin-top:8px;background:#e0e9f1;padding:6px}
+ .scroll-table th[scope=row]:after{content:" synthetic images added";font-weight:400}
+ .scroll-table td{display:flex;justify-content:space-between;gap:8px;padding:7px 2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+ .scroll-table td:before{content:attr(data-label);color:#344d66;font-weight:400;white-space:normal}
+ .scroll-table td:nth-child(2):before,.scroll-table td:nth-child(3):before{color:#164c76}
+ .scroll-table td:nth-child(n+4):before{color:#964416}
+ #site-nav.open{max-height:calc(100dvh - 64px);overflow:auto}
+}
+@media(max-width:375px){
+ .contact{display:grid;grid-template-columns:1fr 1.4fr;gap:6px 15px}
+ .contact a{font-size:14px;justify-content:center}
+ .contact .button{grid-column:1/-1;width:100%;min-height:42px}
+ .contact .button .icon{display:block}
+ .scroll-table table{font-size:13px}
+ .scroll-table th[scope=row]{padding:5px 3px}
+ .bar span{font-size:13px}.bar strong{font-size:15px}
+}

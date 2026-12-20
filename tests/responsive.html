@@ -40,7 +40,7 @@
           status.textContent=w+' px · '+(extra?'Overflow '+extra+' px':'Fits')+' · '+doc.title;
           if(extra)status.style.color='#a31a10';
         };
-        frame.src='../'+name+'.html';
+        frame.src='../'+name+'.html'+location.search;
         box.append(status,frame);
         main.append(box);
       }
