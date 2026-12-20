@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Responsive layout checks</title>
+<style>
+  body{margin:14px;color:#102c48;font:14px system-ui;background:#edf2f6}
+  nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+  button{font:inherit;cursor:pointer;padding:6px 12px;background:white;border:1px solid #adbece;border-radius:5px}
+  [aria-pressed=true]{color:white;background:#153555}
+  main{display:flex;gap:10px;align-items:start;flex-wrap:wrap}
+  figure{margin:0;overflow:auto;max-width:100%}
+  output{display:block;line-height:2}
+  iframe{border:none;background:white}
+</style>
+<nav aria-label="Test page"></nav>
+<main></main>
+<script>
+  // Open this fixture on the static site to check the same page at multiple viewport widths.
+  const menu=document.querySelector('nav'), main=document.querySelector('main');
+  const pages=['index','research','publications','portfolio','achievements','cv'];
+  for(const name of pages){
+    const button=document.createElement('button');
+    button.textContent=name;
+    menu.append(button);
+    button.onclick=()=>{
+      for(const item of menu.children)item.setAttribute('aria-pressed',String(item===button));
+      main.replaceChildren();
+      for(const w of [320,390,500,768,1024,1280]){
+        const box=document.createElement('figure'), status=document.createElement('output'), frame=document.createElement('iframe');
+        frame.title=name+' at '+w+' pixels';
+        frame.width=w; frame.height=800;
+        frame.onload=async()=>{
+          const doc=frame.contentDocument;
+          if(!doc)return;
+          await doc.fonts.ready;
+          const root=doc.documentElement;
+          const extra=root.scrollWidth-root.clientWidth;
+          status.textContent=w+' px · '+(extra?'Overflow '+extra+' px':'Fits')+' · '+doc.title;
+          if(extra)status.style.color='#a31a10';
+        };
+        frame.src='../'+name+'.html';
+        box.append(status,frame);
+        main.append(box);
+      }
+    };
+  }
+  menu.firstChild.click();
+</script>
+</html>

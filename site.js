@@ -34,21 +34,33 @@
     slider.querySelectorAll('[data-step]').forEach(b => b.onclick = () => show(index + Number(b.dataset.step)));
     show(0);
   });
-  let timer;
-  const status = document.getElementById('notice');
-  document.querySelectorAll('.bib').forEach(button => {
-    button.addEventListener('click', async () => {
-      const entry = button.nextElementSibling.content.textContent;
-      try {
-        await navigator.clipboard.writeText(entry);
-        clearTimeout(timer);
-        status.textContent = 'BibTeX copied';
-        timer = setTimeout(() => status.textContent = '',2400);
-      } catch {
-        window.prompt('Copy this BibTeX entry', entry);
-      }
+  const citeDialog = document.getElementById('cite-dialog');
+  if (citeDialog) {
+    const entry = citeDialog.querySelector('textarea');
+    const state = citeDialog.querySelector('[role="status"]');
+    document.querySelectorAll('.bib').forEach(button => {
+      button.onclick = () => {
+        const bib = button.nextElementSibling.content.textContent.trim();
+        if (!citeDialog.showModal) return window.prompt('BibTeX citation',bib);
+        entry.value = bib;
+        state.textContent = '';
+        citeDialog.showModal();
+        citeDialog.querySelector('.button').focus();
+      };
     });
-  });
+    citeDialog.querySelector('.button').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(entry.value);
+        state.textContent = 'Copied to clipboard';
+      } catch {
+        entry.focus();
+        entry.select();
+        state.textContent = 'Selected. Use Copy on your device.';
+      }
+    };
+    citeDialog.querySelector('.zoom-close').onclick = () => citeDialog.close();
+    citeDialog.onclick = e => { if (e.target === citeDialog) citeDialog.close(); };
+  }
   const dialog = document.getElementById('figure-zoom');
   if (dialog && typeof dialog.showModal === 'function') {
     document.querySelectorAll('.expand').forEach(link => {
